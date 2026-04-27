@@ -1,0 +1,273 @@
+@import "tailwindcss";
+
+/* ─── HiPandaLocal Design System ───────────────────────────────────── */
+/* Intent: warm, intimate, local — como un asistente propio en tu máquina */
+/* Signature color: bamboo green (#6A9F58) como accent único             */
+
+@layer base {
+  :root {
+    /* Primitives – Light mode */
+    /* Surfaces (mismo hue crema, sólo varía luminosidad) */
+    --surface-base:     #F7F3ED;   /* canvas principal */
+    --surface-1:        #EDE8DF;   /* sidebar, cards */
+    --surface-2:        #E2DBD0;   /* hover states, inputs */
+    --surface-3:        #D5CCBF;   /* dropdowns sobre cards */
+
+    /* Borders (progression) */
+    --border-soft:      rgba(139, 119, 95, 0.12);
+    --border-default:   rgba(139, 119, 95, 0.22);
+    --border-emphasis:  rgba(139, 119, 95, 0.40);
+    --border-focus:     #6A9F58;
+
+    /* Text (4 levels) */
+    --text-primary:     #1C1A17;
+    --text-secondary:   #4A4540;
+    --text-tertiary:    #7A7168;
+    --text-muted:       #A89F93;
+
+    /* Brand – bamboo green */
+    --brand:            #6A9F58;
+    --brand-hover:      #5A8A49;
+    --brand-soft:       rgba(106, 159, 88, 0.12);
+    --brand-soft-hover: rgba(106, 159, 88, 0.20);
+
+    /* Semantic */
+    --success:          #6A9F58;
+    --warning:          #C9A96E;
+    --danger:           #C0614F;
+    --danger-soft:      rgba(192, 97, 79, 0.10);
+
+    /* Controls */
+    --control-bg:       #E8E2D8;
+    --control-border:   rgba(139, 119, 95, 0.28);
+    --control-focus-ring: rgba(106, 159, 88, 0.35);
+
+    /* Sidebar width */
+    --sidebar-w: 260px;
+  }
+
+  .dark {
+    /* Surfaces – carbón profundo, no negro puro */
+    --surface-base:     #1E1C1A;
+    --surface-1:        #252320;
+    --surface-2:        #2E2B28;
+    --surface-3:        #373430;
+
+    /* Borders */
+    --border-soft:      rgba(255, 240, 215, 0.06);
+    --border-default:   rgba(255, 240, 215, 0.11);
+    --border-emphasis:  rgba(255, 240, 215, 0.22);
+    --border-focus:     #7BBF67;
+
+    /* Text */
+    --text-primary:     #F0EBE3;
+    --text-secondary:   #C4BDB4;
+    --text-tertiary:    #8E867D;
+    --text-muted:       #5E5850;
+
+    /* Brand – ligeramente más brillante en dark */
+    --brand:            #7BBF67;
+    --brand-hover:      #8DCC78;
+    --brand-soft:       rgba(123, 191, 103, 0.14);
+    --brand-soft-hover: rgba(123, 191, 103, 0.22);
+
+    /* Semantic */
+    --success:          #7BBF67;
+    --warning:          #D4B07A;
+    --danger:           #D4736A;
+    --danger-soft:      rgba(212, 115, 106, 0.12);
+
+    /* Controls */
+    --control-bg:       #1A1816;
+    --control-border:   rgba(255, 240, 215, 0.14);
+    --control-focus-ring: rgba(123, 191, 103, 0.30);
+  }
+
+  * {
+    box-sizing: border-box;
+  }
+
+  html, body {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+  }
+
+  body {
+    background-color: var(--surface-base);
+    color: var(--text-primary);
+    font-family: 'Inter', system-ui, -apple-system, sans-serif;
+    -webkit-font-smoothing: antialiased;
+  }
+
+  #app {
+    height: 100%;
+  }
+
+  /* Scrollbar global */
+  ::-webkit-scrollbar { width: 5px; }
+  ::-webkit-scrollbar-track { background: transparent; }
+  ::-webkit-scrollbar-thumb { background: var(--border-emphasis); border-radius: 99px; }
+  ::-webkit-scrollbar-thumb:hover { background: var(--text-muted); }
+}
+
+/* ─── Utilities con tokens ──────────────────────────────────────────── */
+@layer utilities {
+  .surface-base    { background-color: var(--surface-base); }
+  .surface-1       { background-color: var(--surface-1); }
+  .surface-2       { background-color: var(--surface-2); }
+  .surface-3       { background-color: var(--surface-3); }
+
+  .border-soft     { border-color: var(--border-soft); }
+  .border-default  { border-color: var(--border-default); }
+  .border-emphasis { border-color: var(--border-emphasis); }
+
+  .text-primary    { color: var(--text-primary); }
+  .text-secondary  { color: var(--text-secondary); }
+  .text-tertiary   { color: var(--text-tertiary); }
+  .text-muted      { color: var(--text-muted); }
+
+  .text-brand      { color: var(--brand); }
+  .bg-brand        { background-color: var(--brand); }
+  .bg-brand-soft   { background-color: var(--brand-soft); }
+
+  /* ─── Markdown prose dentro de burbujas del asistente ─────────────── */
+  .prose-hipanda {
+    line-height: 1.65;
+    color: var(--text-primary);
+  }
+
+  .prose-hipanda p {
+    margin: 0 0 0.6em 0;
+  }
+  .prose-hipanda p:last-child { margin-bottom: 0; }
+
+  .prose-hipanda h1,
+  .prose-hipanda h2,
+  .prose-hipanda h3,
+  .prose-hipanda h4 {
+    font-weight: 600;
+    line-height: 1.3;
+    margin: 0.9em 0 0.4em;
+    color: var(--text-primary);
+  }
+  .prose-hipanda h1 { font-size: 1.15em; }
+  .prose-hipanda h2 { font-size: 1.05em; }
+  .prose-hipanda h3 { font-size: 0.97em; }
+
+  .prose-hipanda strong { font-weight: 600; color: var(--text-primary); }
+  .prose-hipanda em    { font-style: italic; color: var(--text-secondary); }
+
+  /* Código inline */
+  .prose-hipanda code {
+    font-family: 'JetBrains Mono', 'Fira Code', 'Cascadia Code', ui-monospace, monospace;
+    font-size: 0.82em;
+    background-color: var(--surface-2);
+    color: var(--brand);
+    padding: 0.15em 0.4em;
+    border-radius: 5px;
+    border: 1px solid var(--border-soft);
+  }
+
+  /* Bloque de código */
+  .prose-hipanda pre {
+    background-color: var(--surface-3);
+    border: 1px solid var(--border-default);
+    border-radius: 10px;
+    padding: 0.85em 1em;
+    overflow-x: auto;
+    margin: 0.6em 0;
+  }
+  .prose-hipanda pre code {
+    background: transparent;
+    border: none;
+    padding: 0;
+    color: var(--text-primary);
+    font-size: 0.8em;
+    line-height: 1.6;
+  }
+
+  /* Listas */
+  .prose-hipanda ul,
+  .prose-hipanda ol {
+    padding-left: 1.4em;
+    margin: 0.4em 0;
+  }
+  .prose-hipanda li { margin: 0.2em 0; }
+  .prose-hipanda ul { list-style-type: disc; }
+  .prose-hipanda ol { list-style-type: decimal; }
+
+  /* Blockquote */
+  .prose-hipanda blockquote {
+    border-left: 3px solid var(--brand);
+    margin: 0.6em 0;
+    padding: 0.3em 0.8em;
+    background-color: var(--brand-soft);
+    border-radius: 0 8px 8px 0;
+    color: var(--text-secondary);
+    font-style: italic;
+  }
+
+  /* Separador horizontal */
+  .prose-hipanda hr {
+    border: none;
+    border-top: 1px solid var(--border-default);
+    margin: 0.8em 0;
+  }
+
+  /* Links */
+  .prose-hipanda a {
+    color: var(--brand);
+    text-decoration: underline;
+    text-underline-offset: 2px;
+  }
+  .prose-hipanda a:hover {
+    color: var(--brand-hover);
+  }
+
+  /* Tables */
+  .prose-hipanda table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.85em;
+    margin: 0.6em 0;
+  }
+  .prose-hipanda th {
+    background-color: var(--surface-2);
+    font-weight: 600;
+    text-align: left;
+    padding: 0.4em 0.7em;
+    border-bottom: 1px solid var(--border-emphasis);
+  }
+  .prose-hipanda td {
+    padding: 0.35em 0.7em;
+    border-bottom: 1px solid var(--border-soft);
+  }
+
+  /* Thinking pulse – signature animation */
+  .thinking-pulse {
+    animation: thinking 1.8s ease-in-out infinite;
+  }
+
+  @keyframes thinking {
+    0%, 100% { opacity: 0.3; transform: scale(0.85); }
+    50%       { opacity: 1;   transform: scale(1); }
+  }
+
+  /* Streaming cursor */
+  .streaming-cursor {
+    display: inline-block;
+    width: 2px;
+    height: 1em;
+    margin-left: 2px;
+    vertical-align: middle;
+    background-color: var(--text-primary);
+    border-radius: 1px;
+    animation: blink 0.8s step-end infinite;
+  }
+
+  @keyframes blink {
+    0%, 100% { opacity: 1; }
+    50%       { opacity: 0; }
+  }
+}
